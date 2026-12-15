@@ -100,6 +100,40 @@ dialog label.ck input{width:20px;height:20px}
 .toast[hidden]{display:none}
 .banner{background:var(--soft);border-radius:8px;padding:12px 14px;margin-bottom:18px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:14px}
 .banner[hidden]{display:none}
+nav .acts{display:flex;flex-wrap:wrap;gap:8px}
+@media(max-width:600px){
+header{padding-top:18px}
+#bookTitle{font-size:26px}
+.meta{font-size:13px;gap:2px 12px;margin-top:6px}
+nav{margin-top:12px}
+nav .in{flex-wrap:nowrap;padding-block:8px}
+nav .sp{display:none}
+.tabs button{white-space:nowrap;padding:0 12px}
+.lg{display:none}
+#q{max-width:none;flex:1 1 auto;min-width:0}
+nav .acts{position:fixed;left:0;right:0;bottom:0;z-index:6;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--line)}
+nav .acts button{padding:0 4px;font-size:14px;min-height:44px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+main{padding-top:14px;padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+.board{gap:20px}
+.drawer{padding:12px;max-height:42vh;overflow:auto;overscroll-behavior:contain}
+.hint{margin:2px 0 8px}
+.card{padding:8px 11px}
+.card .x{-webkit-line-clamp:1}
+.card .n{margin-top:2px}
+.chaps{gap:14px}
+.ch-h{flex-wrap:wrap;gap:0 6px}
+.ch-name{flex:1 1 calc(100% - 64px);font-size:18px}
+.ch-h small{flex:1;padding-left:40px}
+.toast{bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+dialog{width:calc(100% - 16px);max-height:calc(100% - 16px)}
+#ed{width:100%;max-width:100%;height:100%;max-height:100%;margin:0;border:0;border-radius:0}
+#edForm{height:100%;padding:14px 16px calc(14px + env(safe-area-inset-bottom,0px))}
+#edBody{flex:1;min-height:0;resize:none}
+.edfoot select{flex:1 1 100%}
+.ms{font-size:16px;line-height:1.9}
+.ms h1{margin-top:12px}
+.ms h2{margin:52px 0 28px}
+}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -121,10 +155,12 @@ dialog label.ck input{width:20px;height:20px}
   </div>
   <input id="q" type="search" placeholder="글 찾기" aria-label="글 찾기">
   <span class="sp"></span>
+  <div class="acts">
   <button id="bNew" class="pri">새 글</button>
-  <button id="bBulk">메모 붙여넣기</button>
+  <button id="bBulk"><span class="lg">메모 </span>붙여넣기</button>
   <button id="bChap">목차 추가</button>
   <button id="bBak">백업</button>
+  </div>
 </div></nav>
 <main>
   <div class="banner" id="migr" hidden><span id="migrTxt"></span><button id="migrGo" class="pri">가져오기</button><button id="migrNo" class="txt">괜찮아요</button></div>
@@ -245,7 +281,7 @@ function renderBoard(cs,ls){
     :`<div class="empty"><p>아직 목차가 없어요. 정해 둔 목차를 한 번에 붙여 넣어 보세요.</p><button class="pri" id="emptyChap">목차 추가</button></div>`;
   $('#vBoard').innerHTML=`<div class="board">
     <aside class="drawer"><h2>미분류 서랍 <small>${ls.length}편</small></h2>
-      <p class="hint">아직 자리를 못 찾은 글이에요. 오른쪽 목차로 끌어다 놓으세요.</p>
+      <p class="hint">아직 자리를 못 찾은 글이에요. 목차로 끌어다 놓으세요.</p>
       <div class="list" data-list="" data-empty="새 글을 쓰거나 메모를 붙여 넣으면 여기 쌓여요">${ls.map(card).join('')}</div></aside>
     <div>${ch}</div></div>`;
   filter();
